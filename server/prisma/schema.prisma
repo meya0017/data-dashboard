@@ -1,0 +1,69 @@
+// Construction site database tables (student project)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// A construction site / project location
+model Site {
+  id       Int      @id @default(autoincrement())
+  name     String
+  location String
+  status   String   // active | completed | paused
+  workers  Worker[]
+  tasks    Task[]
+  incidents Incident[]
+  materials MaterialUse[]
+}
+
+// Workers on sites
+model Worker {
+  id       Int    @id @default(autoincrement())
+  name     String
+  role     String
+  onSite   Boolean @default(true)
+  siteId   Int
+  site     Site   @relation(fields: [siteId], references: [id])
+}
+
+// Tasks for construction work
+model Task {
+  id       Int    @id @default(autoincrement())
+  title    String
+  status   String // open | done
+  siteId   Int
+  site     Site   @relation(fields: [siteId], references: [id])
+}
+
+// Safety incidents
+model Incident {
+  id        Int      @id @default(autoincrement())
+  note      String
+  severity  String   // low | medium | high
+  createdAt DateTime @default(now())
+  siteId    Int
+  site      Site     @relation(fields: [siteId], references: [id])
+}
+
+// Materials used (for the bar chart)
+model MaterialUse {
+  id       Int    @id @default(autoincrement())
+  material String
+  amount   Int
+  day      String // Mon, Tue, ...
+  siteId   Int
+  site     Site   @relation(fields: [siteId], references: [id])
+}
+
+// Daily site activity numbers (for the area chart)
+model ActivityLog {
+  id       Int    @id @default(autoincrement())
+  day      String
+  visitors Int
+  workers  Int
+}

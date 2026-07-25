@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# Env / secrets
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+
+# OS / editor
+.DS_Store
+*.log
