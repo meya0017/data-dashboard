@@ -1,6 +1,6 @@
 # data-dashboard
 
-A student **team project**: construction site data dashboard.
+A data dashboard for monitoring construction site operations, including workers, tasks, materials, and safety incidents.
 
 ## Team roles
 
